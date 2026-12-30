@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0612">
+<title>A Little Something for 2027 ✨</title>
+<style>
+:root{--ink:#fbf7ff;--muted:#cdbfe6;--pink:#ff8fc8;--lav:#c4a7ff;--purple:#2a1150;--black:#07040c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 6%,#4b1f7a 0,transparent 38%),radial-gradient(ellipse at 92% 30%,#6b1f58 0,transparent 32%),radial-gradient(ellipse at 40% 90%,var(--purple) 0,transparent 45%),var(--black);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}@keyframes burst{0%{transform:scale(.15);opacity:0}25%{opacity:1}100%{transform:scale(1.15);opacity:0}}@keyframes glow{50%{box-shadow:0 0 38px #ff8fc877}}
+.wrap{width:min(900px,92%);margin:auto;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:22px 0;color:var(--muted);font-size:.88rem}.brand{font-weight:900;letter-spacing:.08em;color:#fff}.pill{border:1px solid #ffffff28;border-radius:99px;padding:8px 13px;background:#ffffff0b}
+.hero{text-align:center;padding:50px 0 34px;position:relative}.eyebrow{color:var(--pink);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:800}
+.hero h1{font-size:clamp(2.5rem,8vw,5.4rem);line-height:1;letter-spacing:-.05em;margin:18px 0}.gradient{background:linear-gradient(100deg,#fff,var(--pink) 48%,var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:580px;margin:18px auto;color:var(--muted);font-size:1.08rem;line-height:1.7}
+.hero-art{font-size:clamp(2.8rem,10vw,5rem);margin:24px 0}.hero-art span{display:inline-block;margin:0 .12em;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 10px 22px #ff8fc866)}.hero-art span:nth-child(2){animation-delay:-1.3s}.hero-art span:nth-child(3){animation-delay:-2.6s}
+.firework{position:absolute;width:110px;height:110px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(currentColor 0 3deg,transparent 3deg 30deg);-webkit-mask:radial-gradient(circle,transparent 42%,#000 43% 68%,transparent 70%);mask:radial-gradient(circle,transparent 42%,#000 43% 68%,transparent 70%);animation:burst 3.2s ease-out infinite;opacity:0}
+.hero>*:not(.firework){position:relative}
+.f1{left:0;top:20px;color:var(--pink)}.f2{right:2%;top:70px;color:var(--lav);animation-delay:1.1s}.f3{right:12%;bottom:40px;color:#fff;animation-delay:2.2s;width:70px;height:70px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:16px;padding:15px 22px;background:linear-gradient(110deg,var(--pink),var(--lav));color:#200c36;font:inherit;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 10px 28px #c58aff38;transition:transform .2s}.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:disabled{opacity:.6;cursor:wait;transform:none}.hero .btn{animation:glow 2.6s ease-in-out infinite}.ghost{background:#ffffff0d;color:#fff;border:1px solid #ffffff30;box-shadow:none}
+.card{background:linear-gradient(145deg,#2a1150d9,#0f081ce6);border:1px solid #c4a7ff33;border-radius:26px;padding:clamp(20px,5vw,36px);box-shadow:0 20px 70px #0000008c;margin:26px 0}
+.section-head{text-align:center;margin-bottom:25px}.section-head h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}.section-head p{color:var(--muted);margin:0}.sticker{display:inline-block;font-size:2.2rem;animation:float 3s ease-in-out infinite}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.choice{border:1px solid #ffffff25;background:#ffffff0a;color:#fff;border-radius:17px;padding:16px;text-align:left;cursor:pointer;transition:.2s;font:inherit}.choice:hover,.choice.selected{background:#c4a7ff29;border-color:var(--lav);transform:translateY(-2px)}.choice b{display:block;margin-bottom:5px}.choice small{color:var(--muted);line-height:1.4}
+#messageForm{margin-top:28px;padding-top:26px;border-top:1px solid #c4a7ff33}
+.field{margin-bottom:20px}label{display:block;font-weight:800;font-size:1rem;color:#fff;margin:0 0 8px}label small{font-weight:400;color:var(--muted)}
+input,textarea{display:block;width:100%;padding:15px 18px;border-radius:18px;border:1px solid #c4a7ff55;background:#0b0614;color:#fff;font:inherit;font-size:16px;line-height:1.5;outline:none;transition:border-color .2s,box-shadow .2s}input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 4px #ff8fc830}textarea{min-height:115px;resize:vertical}::placeholder{color:#a693c2}
+.hint{color:#bfb0d8;font-size:.8rem;text-align:right;margin-top:6px}
+.trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.submitrow{margin-top:26px}.submitrow .btn{width:100%;min-height:56px;border-radius:99px;font-size:1.05rem;letter-spacing:.02em}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.status,.thanks{margin-top:16px;padding:14px 18px;border-radius:18px;line-height:1.5;text-align:center;font-weight:700}.status:empty,.thanks:empty{display:none}
+.status{border:1px solid #ff6b8a;background:#ff3d6a26;color:#ffe1e7}
+.thanks{border:1px solid var(--lav);background:linear-gradient(110deg,#ff8fc826,#c4a7ff2e);animation:pop .5s ease}
+.note{font-size:.85rem;color:#bfb0d8;line-height:1.6}.footer{text-align:center;color:#a99abd;padding:25px 0 45px;font-size:.85rem}
+.bubble{position:fixed;z-index:5;pointer-events:none;font-size:22px;animation:rise 2.6s ease-out forwards}@keyframes rise{from{opacity:1}to{transform:translateY(-70vh) rotate(300deg);opacity:0}}
+.gifts{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-bottom:10px}
+.gift{position:relative;width:52px;height:40px;background:var(--pink);border-radius:5px;margin-top:22px;animation:float 3.4s ease-in-out infinite}
+.gift:before{content:"";position:absolute;left:-4px;right:-4px;top:-10px;height:13px;border-radius:4px;background:inherit;filter:brightness(1.15)}
+.gift:after{content:"";position:absolute;left:50%;top:-10px;bottom:0;width:10px;margin-left:-5px;background:#fff}
+.gift i{position:absolute;bottom:100%;left:50%;width:15px;height:12px;margin-bottom:9px;border:3px solid #fff;border-radius:50% 50% 0 50%;transform:translateX(-100%)}.gift i+i{transform:scaleX(-1) translateX(-100%);transform-origin:left}
+.gift:nth-child(2){width:66px;height:54px;background:var(--lav);animation-delay:-1s}.gift:nth-child(3){background:#7b45c9;animation-delay:-2s}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:34px}.top{font-size:.75rem}.firework{width:70px;height:70px}.f1{left:-14px;top:0}.f2{right:-14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.firework,.bubble{display:none}}
+</style></head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="top"><div class="brand">✦ ELILI BUILDS</div><div class="pill">A tiny 2027 time capsule 💌</div></header>
+<main>
+<section class="hero">
+<div class="firework f1" aria-hidden="true"></div><div class="firework f2" aria-hidden="true"></div><div class="firework f3" aria-hidden="true"></div>
+<div class="eyebrow">A new year • a fresh page • your words</div>
+<h1>A little something<br><span class="gradient">for my 2027 ✨</span></h1>
+<div class="hero-art" aria-hidden="true"><span>🎀</span><span>💌</span><span>🎉</span></div>
+<p>You have officially been invited to leave a tiny piece of wisdom, chaos, encouragement, or a funny prediction for my new year. No formal speeches required. 😂</p>
+<a class="btn" href="#message">Leave your little message <span>↓</span></a>
+</section>
+<section class="card" id="message">
+<div class="section-head"><span class="sticker">🪄</span><div class="eyebrow">The message station</div><h2>Pick your mission</h2><p>Choose a prompt, then fill in one box or all three.</p></div>
+<div class="grid">
+<button class="choice selected" aria-pressed="true" type="button" data-field="advice" data-prompt="Advice I should take into 2027"><b>🧠 Wise words</b><small>Give me advice I should actually listen to.</small></button>
+<button class="choice" aria-pressed="false" type="button" data-field="advice" data-prompt="Something I should start or stop doing"><b>🔄 Plot twist</b><small>Something I should start or stop doing.</small></button>
+<button class="choice" aria-pressed="false" type="button" data-field="ideas" data-prompt="A skill or project I should try"><b>🚀 New side quest</b><small>Give me a skill or project idea.</small></button>
+<button class="choice" aria-pressed="false" type="button" data-field="wish" data-prompt="A funny prediction for my 2027"><b>🔮 Predict my year</b><small>Make a funny prediction. Be creative.</small></button>
+<button class="choice" aria-pressed="false" type="button" data-field="wish" data-prompt="A kind message or wish for my 2027"><b>💗 A little kindness</b><small>Leave a message or a wish.</small></button>
+<button class="choice" aria-pressed="false" type="button" data-field="ideas" data-prompt="A content idea for Elili Builds"><b>🎬 Creator's corner</b><small>What should I post, make, or build?</small></button>
+</div>
+<form id="messageForm" novalidate>
+<div class="field"><label for="nickname">Your name <small>(optional)</small></label>
+<input id="nickname" maxlength="40" autocomplete="nickname" placeholder="Anonymous is totally fine 👀"></div>
+<div class="field"><label for="advice">Advice for me 🧠</label>
+<textarea id="advice" maxlength="1200" placeholder="Something I should remember in 2027..."></textarea>
+<div class="hint"><span data-count="advice">0</span>/1200</div></div>
+<div class="field"><label for="ideas">Ideas for Elili Builds 🚀</label>
+<textarea id="ideas" maxlength="1200" placeholder="A post, project or build you'd love to see..."></textarea>
+<div class="hint"><span data-count="ideas">0</span>/1200</div></div>
+<div class="field"><label for="wish">Your New Year message 🎉</label>
+<textarea id="wish" maxlength="1200" placeholder="A wish, a prediction, or a beautifully random thought..."></textarea>
+<div class="hint"><span data-count="wish">0</span>/1200</div></div>
+<input class="trap" type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="submitrow"><button class="btn" id="send" type="submit">Send the good vibes ✨</button></div>
+<div class="status" id="status" role="alert"></div>
+<div class="thanks" id="thanks" role="status"></div>
+<noscript><p class="status">Please turn on JavaScript to send a message.</p></noscript>
+<p class="note">Your message is emailed to Elili through Web3Forms, a form delivery service. Please don't include private details.</p>
+</form>
+</section>
+<section class="card" style="text-align:center">
+<div class="gifts" aria-hidden="true"><div class="gift"><i></i><i></i></div><div class="gift"><i></i><i></i></div><div class="gift"><i></i><i></i></div></div>
+<h2>One last thing...</h2><p class="note">May 2027 bring good ideas, brave beginnings, unexpected wins, and just the right amount of silly moments. Thanks for being part of this little corner of the internet. 💜</p>
+</section>
+</main><footer class="footer">Made with curiosity, confetti & a little bit of chaos · <b>Elili Builds</b> 💜</footer>
+</div>
+<script>
+/* Web3Forms access key: it decides which inbox gets the messages.
+   It is meant to be in website code. It is not a password. */
+const ACCESS_KEY = '8a887ee4-2a24-41b1-8d7e-39a3101b5d84';
+
+const $=id=>document.getElementById(id);
+const form=$('messageForm'),thanks=$('thanks'),statusBox=$('status'),sendBtn=$('send');
+const fields=['advice','ideas','wish'];
+const calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Prompt cards */
+const choices=[...document.querySelectorAll('.choice')];
+let chosen=choices[0].dataset.prompt;
+function pick(card){
+  choices.forEach(c=>{c.classList.toggle('selected',c===card);c.setAttribute('aria-pressed',c===card);});
+  chosen=card.dataset.prompt;
+}
+choices.forEach(card=>card.addEventListener('click',()=>{pick(card);$(card.dataset.field).focus();}));
+
+/* Character counters */
+function updateCounts(){fields.forEach(f=>document.querySelector('[data-count="'+f+'"]').textContent=$(f).value.length);}
+fields.forEach(f=>$(f).addEventListener('input',()=>{updateCounts();statusBox.textContent='';thanks.textContent='';}));
+
+/* Celebration */
+function confetti(){
+  if(calm)return;
+  const bits=['✨','💜','🎀','💌','🎁','⭐','🎉','🎊'];
+  for(let i=0;i<40;i++){
+    const el=document.createElement('span');el.className='bubble';
+    el.textContent=bits[Math.floor(Math.random()*bits.length)];
+    el.style.left=(Math.random()*95)+'vw';el.style.bottom='-30px';el.style.animationDelay=(Math.random()*.8)+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),3600);
+  }
+}
+
+/* Sending */
+let sending=false,unconfirmed='',warned=false;
+/* Longest time to wait for a reply (milliseconds) */
+const WAIT_LIMIT=90000;
+function lock(on){['nickname',...fields].forEach(f=>$(f).readOnly=on);}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(sending)return;
+  statusBox.textContent='';thanks.textContent='';
+  const advice=$('advice').value.trim(),ideas=$('ideas').value.trim(),wish=$('wish').value.trim();
+  if(!advice&&!ideas&&!wish){statusBox.textContent='Please write something in at least one of the three boxes. 💜';$('advice').focus();return;}
+  if($('_honey').value){statusBox.textContent='Not sent: this looked like an automated submission. Please refresh the page and try again.';return;}
+  /* FormData + Accept only = no extra CORS "preflight" request before sending */
+  const data=new FormData();
+  Object.entries({
+    access_key:ACCESS_KEY,
+    subject:'New 2027 message for Elili Builds 🎉',
+    from_name:'Elili Builds website',
+    'Name':$('nickname').value.trim()||'Anonymous',
+    'Mission':chosen,
+    'Advice':advice||'-',
+    'Ideas for Elili Builds':ideas||'-',
+    'New Year message':wish||'-'
+  }).forEach(([key,value])=>data.append(key,value));
+
+  /* If this exact message may already have arrived, ask before sending a copy */
+  const signature=JSON.stringify([$('nickname').value.trim(),advice,ideas,wish]);
+  if(signature===unconfirmed&&!warned){
+    warned=true;
+    statusBox.textContent='This message may already have arrived. Press Send once more only if you want to try again.';
+    return;
+  }
+  if(navigator.onLine===false){statusBox.textContent='Not sent: you appear to be offline. Your words are still here.';return;}
+
+  sending=true;sendBtn.disabled=true;lock(true);sendBtn.textContent='Sending… 🚀';
+  const slow=setTimeout(()=>sendBtn.textContent='Still waiting, please stay on this page… ⏳',8000);
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),WAIT_LIMIT);
+  let status=0;
+  try{
+    const response=await fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Accept':'application/json'},
+      body:data,
+      signal:stop.signal
+    });
+    status=response.status;
+    const result=await response.json();
+    /* Show the thank-you only if the service says success */
+    if(!response.ok||String(result.success)!=='true'){
+      const refused=new Error(result.message||'Refused');refused.refused=true;throw refused;
+    }
+    unconfirmed='';
+    form.reset();updateCounts();pick(choices[0]);
+    thanks.textContent='Thank you for sharing your thoughts! Your message has reached Elili Builds 💜';
+    confetti();
+  }catch(err){
+    console.error('Web3Forms:',status,err);
+    if(err.refused){
+      statusBox.textContent='Not sent: the message was not accepted. Your words are still here. ('+err.message+')';
+    }else{
+      /* No readable confirmation: it may or may not have arrived */
+      unconfirmed=signature;warned=false;
+      const reason=err.name==='AbortError'?'Web3Forms did not reply in time'
+        :status?'Web3Forms returned an unreadable reply, code '+status
+        :'the connection to Web3Forms failed';
+      statusBox.textContent='We could not confirm delivery: '+reason+'. Your words are still here. Please try again later.';
+    }
+  }finally{
+    clearTimeout(slow);clearTimeout(timer);sending=false;sendBtn.disabled=false;lock(false);sendBtn.textContent='Send the good vibes ✨';
+  }
+});
+
+/* Background: twinkling stars and slow falling confetti */
+const sky=$('sky'),ctx=sky.getContext('2d'),colors=['#ff8fc8','#c4a7ff','#ffffff','#8b52d9'];
+let w,h,stars=[],flakes=[];
+function setup(){
+  const d=window.devicePixelRatio||1;w=innerWidth;h=innerHeight;sky.width=w*d;sky.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+  const make=()=>({x:Math.random()*w,y:Math.random()*h,s:Math.random(),p:Math.random()*6.3,c:colors[Math.floor(Math.random()*4)]});
+  stars=Array.from({length:Math.min(90,w/10)},make);flakes=Array.from({length:Math.min(34,w/28)},make);
+}
+function draw(t){
+  ctx.clearRect(0,0,w,h);
+  stars.forEach(s=>{ctx.globalAlpha=.2+.5*Math.abs(Math.sin(t/900+s.p));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,.5+s.s,0,6.3);ctx.fill();});
+  flakes.forEach(f=>{
+    if(!calm){f.y+=.25+f.s*.5;if(f.y>h+10){f.y=-10;f.x=Math.random()*w;}}
+    ctx.save();ctx.globalAlpha=.55;ctx.fillStyle=f.c;ctx.translate(f.x+Math.sin(t/1200+f.p)*14,f.y);ctx.rotate(t/900+f.p);ctx.fillRect(-3,-5,5,9);ctx.restore();
+  });
+  if(!calm)requestAnimationFrame(draw);
+}
+addEventListener('resize',()=>{if(innerWidth!==w){setup();if(calm)draw(0);}});
+setup();draw(0);
+</script>
+</body></html>
